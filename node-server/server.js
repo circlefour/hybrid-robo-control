@@ -40,6 +40,8 @@ let cSum = 0;
 let cCount = 0;
 let newData = false;
 const OUTPUT_INTERVAL_MS = 50;
+let beta = 0;
+let gamma = 0;
 
 io.on('connection', socket => {
     console.log('User connected:', socket.id);
@@ -61,11 +63,28 @@ io.on('connection', socket => {
         newData = true;
     });
 
+	socket.on('tilt', data => {
+		console.log('tilt data received: ', data);
+		const client = clients.get(socket.id);
+		const oldBeta = client.beta;
+		const oldGamma = client.gamma;
+
+		client.beta = data.b;
+		client.gamma = data.g;
+		client.lastUpdate = Date.now();
+
+		beta = beta - oldBeta + client.beta;
+		gamma = gamma - oldGamma + client.gamma;
+		newData = true;
+	});
+
     socket.on('disconnect', () => {
         console.log('User disconnected:', socket.id);
         if (!clients.has(socket.id)) return;
         const client = clients.get(socket.id);
         cSum -= client.avg;
+		beta -= client.beta;
+		gamma -= client.gamma;
         cCount--;
         clients.delete(socket.id);
     });
@@ -77,6 +96,8 @@ io.on('connection', socket => {
 function processNewData() {
     if (cCount === 0) return null;
     const avg = cSum / cCount;
+	const avgBeta = beta / cCount;
+	const avgGamma = gamma / cCount;
     return avg;
 }
 

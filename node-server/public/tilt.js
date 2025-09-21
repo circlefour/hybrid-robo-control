@@ -1,5 +1,3 @@
-const socket = io();
-
 const tiltBtn = document.getElementById("tiltBtn");
 
 function setupDeviceOrientationListener() {
