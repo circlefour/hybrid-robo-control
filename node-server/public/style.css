@@ -1,0 +1,23 @@
+body {
+    height: 100vh;
+    background-color: black;
+    display: flex;
+	flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#num {
+    font-weight: bold;
+    color: red;
+    text-align: center;
+    font-size: 50vw;
+    white-space: nowrap;
+    /*border: 2px solid white;*/
+}
+
+.btn {
+    background-color: red;
+    color: black;
+    font-size: 5vh;
+}
