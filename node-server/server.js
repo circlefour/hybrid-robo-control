@@ -45,7 +45,7 @@ let gamma = 0;
 
 io.on('connection', socket => {
     console.log('User connected:', socket.id);
-    clients.set(socket.id, { x:0, y:0, z:0, avg:0, lastUpdate: Date.now() });
+    clients.set(socket.id, { x:0, y:0, z:0, avg:0, beta:0, gamma:0, lastUpdate: Date.now() });
     cCount++;
 
     socket.on('shake', data => {
@@ -98,15 +98,15 @@ function processNewData() {
     const avg = cSum / cCount;
 	const avgBeta = beta / cCount;
 	const avgGamma = gamma / cCount;
-    return avg;
+    return { avg, avgBeta, avgGamma };
 }
 
 setInterval(() => {
     if (newData) {
-        const avg = processNewData();
-        if (avg !== null) {
+		const sensorData = processNewData();
+        if (sensorData !== null) {
             // send to Python bridge
-            const msg = JSON.stringify({ avg, cCount }) + '\n';
+            const msg = JSON.stringify({ ...sensorData, cCount }) + '\n';
             pyBridge.write(msg);
         }
         newData = false;
