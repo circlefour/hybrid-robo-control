@@ -1,6 +1,10 @@
 body {
     height: 100vh;
     background-color: black;
+	background-image: url('gun-on.jpg');
+	/*background-size: cover; /* new */
+	/*background-position: center; /* new */
+	/*transition: background-position 0.05s linear; /* new : smooths transition*/
     display: flex;
 	flex-direction: column;
     align-items: center;
@@ -20,4 +24,23 @@ body {
     background-color: red;
     color: black;
     font-size: 5vh;
+}
+
+#gunon {
+	/*transform: rotate(90deg); /* always rotated 90° */
+	max-width: 100vw;
+	max-height: 100vh;
+	display: none;
+	object-fit: contain;
+}
+
+#measurements {
+	position: absolute;
+	z-index: 1;
+	left: 30px;
+	top: 10px;
+}
+
+h2 {
+	color: #27F53F;
 }

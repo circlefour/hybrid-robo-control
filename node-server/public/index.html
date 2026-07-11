@@ -8,14 +8,18 @@
 
 </head>
 <body>
-   <button onclick="sendMsg()" class="btn">send message</button>
-   <button id="btn" class="btn">enable shake control</button>
-   <button id="tiltBtn" class="btn">enable tilt control</button>
+   <div id="measurements">
+      <h2>α: <span id="alpha"></span></h2>
+      <h2>β: <span id="beta"></span></h2>
+      <h2>γ: <span id="gamma"></span></h2>
+   </div>
+   <canvas id="canvas" width="300" height="300" style="display:none;"></canvas>
+   <img id="gunon" src="gun-on.webp" alt="bubble gun shooting" style="display:none;">
+   <button id="tiltBtn" class="btn">TAKE AIM</button>
    <br>
    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
    <script>eruda.init();</script>
    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
-   <script src="index.js"></script>
    <script src="tilt.js"></script>
 </body>
 </html>

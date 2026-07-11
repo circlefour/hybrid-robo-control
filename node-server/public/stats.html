@@ -1,0 +1,35 @@
+<link href="https://fonts.googleapis.com/css2?family=Nabla&display=swap" rel="stylesheet">
+<script src="/socket.io/socket.io.js"></script> <!-- socket.io client -->
+
+<style>
+body {
+  background: black;           /* keep the black background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+h1 {
+  font-family: 'Nabla', cursive;
+  font-size: clamp(2rem, 20vw, 12rem);
+  background: linear-gradient(135deg, #F8BBD0, #E1BEE7, #CE93D8, #F48FB1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+</style>
+
+<h1>shooters: <span id="count">0</span></h1>
+
+<script>
+  const socket = io({ query: { role: 'viewer' } });
+  const countEl = document.getElementById('count');
+
+  socket.on('countUpdate', newCount => {         // listen for updates
+    countEl.textContent = newCount;
+  });
+</script>
+

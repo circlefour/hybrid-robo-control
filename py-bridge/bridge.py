@@ -31,5 +31,5 @@ while True:
 		elbow = beta / 2 + 90
 		elbow = 180 - elbow
 		
-		arm.shoulder.angle = shoulder
-		arm.elbow.angle = elbow
+		arm.shoulder.angle = elbow
+		arm.elbow.angle = shoulder

@@ -32,6 +32,10 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public/index.html'));
 });
 
+app.get('/stats', (req, res) => {
+	res.sendFile(path.join(__dirname, 'public/stats.html'));
+});
+
 // ---------------------------
 // Client data aggregation
 // ---------------------------
@@ -44,9 +48,14 @@ let beta = 0;
 let gamma = 0;
 
 io.on('connection', socket => {
+	const role = socket.handshake.query.role;
+	if (role === 'viewer') return;
+
     console.log('User connected:', socket.id);
     clients.set(socket.id, { x:0, y:0, z:0, avg:0, beta:0, gamma:0, lastUpdate: Date.now() });
     cCount++;
+
+	io.emit('countUpdate', cCount);
 
     socket.on('shake', data => {
         if (!clients.has(socket.id)) return;
@@ -64,7 +73,7 @@ io.on('connection', socket => {
     });
 
 	socket.on('tilt', data => {
-		console.log('tilt data received: ', data);
+		//console.log('tilt data received: ', data);
 		const client = clients.get(socket.id);
 		const oldBeta = client.beta;
 		const oldGamma = client.gamma;
@@ -87,6 +96,7 @@ io.on('connection', socket => {
 		gamma -= client.gamma;
         cCount--;
         clients.delete(socket.id);
+		io.emit('countUpdate', cCount);
     });
 });
 

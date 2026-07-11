@@ -1,0 +1,18 @@
+body {
+    background: #84C1E8;
+}
+
+@font-palette-values kawaii {
+    font-family: 'Nabla';
+    /* Layer order: 0 = main fill, 1 = secondary, 2 = shadow, 3 = outline */
+    override-colors:
+      0 #F8BBD0,  /* soft baby pink */
+      1 #E1BEE7,  /* light lavender */
+      2 #CE93D8,  /* pastel purple */
+      3 #F48FB1;  /* candy rose */
+}
+
+h1 {
+    font-family: "Nabla", system-ui;
+    font-palette: kawaii; 
+}
